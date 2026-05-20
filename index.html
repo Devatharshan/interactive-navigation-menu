@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    transition:0.4s;
+    z-index:1000;
+}
+
+nav.scrolled{
+    background:black;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:linear-gradient(45deg,#38bdf8,#2563eb);
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    color:#cbd5e1;
+}
+
+/* GRADIENT SQUARES */
+
+.square{
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:linear-gradient(135deg,#3b82f6,#06b6d4);
+    border-radius:20px;
+    opacity:0.6;
+}
+
+.square1{
+    top:100px;
+    left:100px;
+}
+
+.square2{
+    bottom:100px;
+    right:100px;
+}
+
+/* CIRCLES */
+
+.circle{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#60a5fa,#2563eb);
+    opacity:0.5;
+}
+
+.circle1{
+    top:120px;
+    right:200px;
+}
+
+.circle2{
+    bottom:120px;
+    left:200px;
+}
+
+/* CONTENT */
+
+.section{
+    padding:100px 50px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:40px;
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.section p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav id="navbar">
+
+<div class="logo">BlueUI</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="square square1"></div>
+<div class="square square2"></div>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div>
+<h1>Interactive Navigation Menu</h1>
+
+<p>
+Navigation bar changes style while scrolling and hovering.
+</p>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section">
+
+<h2>About Project</h2>
+
+<p>
+This project demonstrates an interactive fixed navigation menu using HTML, CSS and JavaScript.
+</p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section">
+
+<h2>Features</h2>
+
+<p>
+Fixed Navbar • Hover Effects • Scroll Effects • Gradient Shapes • Responsive Design
+</p>
+
+</section>
+
+<script>
+
+window.addEventListener("scroll",function(){
+
+let navbar=document.getElementById("navbar");
+
+if(window.scrollY>50){
+    navbar.classList.add("scrolled");
+}
+else{
+    navbar.classList.remove("scrolled");
+}
+
+});
+
+</script>
+
+</body>
+</html>
